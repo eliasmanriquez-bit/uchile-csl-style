@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0"
+       class="in-text"
+       default-locale="es-ES">
+
+  <info>
+    <title>UChile-Elias Autor-Año (y col.,  en bibliografía)</title>
+    <id>http://www.zotero.org/styles/uchile-elias-autor-ano-ycol-amp</id>
+    <link href="http://www.zotero.org/styles/harvard1" rel="template"/>
+    <author>
+      <name>Elias Manríquez</name>
+    </author>
+    <updated>2025-11-23T00:00:00+00:00</updated>
+    <category citation-format="author-date"/>
+    <category field="generic-base"/>
+    <summary>Estilo autor–año con “y col.” en citas y “amp” en bibliografía</summary>
+  </info>
+
+  <!-- Localización -->
+  <locale xml:lang="es">
+    <terms>
+      <term name="and">y</term>                <!-- usado en citas -->
+      <term name="and-symbol">&amp;</term>     <!-- usado en bibliografía -->
+      <term name="et-al">y col.</term>
+    </terms>
+  </locale>
+
+  <!-- Macros -->
+  <macro name="author-short">
+    <names variable="author" delimiter=", ">
+      <name form="short" initialize-with="." and="text"/>
+      <et-al term="et-al"/>
+    </names>
+  </macro>
+
+  <macro name="author-biblio">
+    <names variable="author" delimiter=", ">
+      <name form="short" initialize-with="." and="symbol"/>
+      <et-al term="et-al"/>
+    </names>
+  </macro>
+
+  <!-- Citas -->
+  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true">
+    <sort>
+      <key variable="author"/>
+      <key variable="issued"/>
+    </sort>
+    <layout delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+      </group>
+    </layout>
+  </citation>
+
+  <!-- Bibliografía -->
+  <bibliography et-al-min="3" et-al-use-first="1" hanging-indent="true">
+    <sort>
+      <key macro="author-biblio"/>
+      <key variable="issued"/>
+    </sort>
+    <layout>
+      <choose>
+        <!-- Artículo en revista -->
+        <if type="article-journal">
+          <group delimiter="">
+            <text macro="author-biblio"/>
+            <text value=". "/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text value="."/>
+            <text variable="title" text-case="sentence"/>
+            <text value=". "/>
+            <text variable="container-title"/>
+            <text value=" "/>
+            <text variable="volume"/>
+            <text value=": "/>
+            <text variable="page"/>
+            <text value="."/>
+          </group>
+        </if>
+
+        <!-- Capítulo en libro -->
+        <else-if type="chapter">
+          <group delimiter="">
+            <text macro="author-biblio"/>
+            <text value=". "/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text value=". "/>
+            <text variable="title" text-case="sentence"/>
+            <text value=". "/>
+            <text value="En "/>
+            <names variable="editor" delimiter=", ">
+              <name form="short" initialize-with="." and="symbol"/>
+            </names>
+            <text value=" (eds), "/>
+            <text variable="container-title" font-style="italic"/>
+            <text value=". "/>
+            <text value="pp "/>
+            <text variable="page"/>
+            <text value=". "/>
+            <text variable="publisher"/>
+            <text value=", "/>
+            <text variable="publisher-place"/>
+            <text value="."/>
+          </group>
+        </else-if>
+
+        <!-- Otros tipos -->
+        <else>
+          <group delimiter=". ">
+            <text macro="author-biblio"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="title"/>
+          </group>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
+
